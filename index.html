@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portable Crypto Mine</title>
+<style>body{font-family:Segoe UI,system-ui,sans-serif;background:#0c1017;color:#e6edf3;margin:0;padding:24px}main{max-width:760px;margin:auto}section{background:#121922;border:1px solid #29333d;border-radius:10px;padding:18px;margin:14px 0}h1{font-size:24px}h2{font-size:16px;color:#54d2ad}button{background:#54d2ad;color:#06231a;border:0;border-radius:6px;padding:10px 16px;font-weight:700;cursor:pointer}input,select{width:100%;padding:10px;margin:6px 0 12px;background:#0c1017;color:#e6edf3;border:1px solid #29333d;border-radius:6px;box-sizing:border-box}code{color:#54d2ad}.muted{color:#9aa9b5;font-size:13px}</style></head>
+<body><main><h1>Portable Crypto Mine</h1><p class="muted">Owner-authorized machines only. Visible mining, no silent mode. Typical CPU earnings: cents/day before electricity.</p>
+<section><h2>1. Device search</h2><div id="device">Detecting…</div></section>
+<section><h2>2. Configure payout</h2>
+<label>Pool</label><select id="pool"><option>gulf.moneroocean.stream:10128</option><option>pool.supportxmr.com:3333</option></select>
+<label>Your payout address (wallet/exchange)</label><input id="wallet" placeholder="Paste your address — never a password or seed phrase">
+<label>Worker name</label><input id="worker" value="flashdrive-1">
+<button id="gen">Generate config.json</button> <span id="genmsg" class="muted"></span></section>
+<section><h2>3. Banking link</h2><p class="muted">Route: miner → pool auto-payout → exchange (your KYC sign-in) → bank. Pick in BANKING-LINK-OPTIONS.md; credentials entered by you at the exchange only, never here.</p></section>
+<section><h2>4. Run</h2><div id="run"></div><p class="muted">Miner binary: official XMRig release into your slot folder. This page cannot start mining itself — browsers are sandboxed; the launcher does that visibly.</p></section>
+<section><h2>5. Income check (pool API)</h2><button id="check">Check pool balance</button><pre id="bal" class="muted">Uses your payout address above, read-only.</pre></section>
+</main><script>
+const ua=navigator.userAgent, plat=navigator.userAgentData?.platform||navigator.platform||"";
+let slot="unknown",launcher="setup script";
+if(/Android/i.test(ua)){slot="android";launcher="start-mine-termux.sh (Termux)"}
+else if(/Win/i.test(plat+ua)){slot="windows";launcher="setup.bat, then start-mine.bat"}
+else if(/Mac/i.test(plat+ua)){slot="macos";launcher="./setup.sh, then ./start-mine.sh"}
+else if(/Linux/i.test(plat+ua)){slot="linux";launcher="./setup.sh, then ./start-mine.sh"}
+document.getElementById("device").innerHTML=`Platform: <code>${plat||ua}</code><br>CPU cores: <code>${navigator.hardwareConcurrency||"?"}</code><br>Installer slot: <code>miner/${slot}/</code><br>Launcher: <code>${launcher}</code>`;
+document.getElementById("run").innerHTML=`Run <code>${launcher}</code> from the unzipped folder / flash drive.`;
+document.getElementById("gen").onclick=()=>{const cfg={pool:document.getElementById("pool").value,wallet_address:document.getElementById("wallet").value.trim(),worker_name:document.getElementById("worker").value.trim()||"flashdrive-1",threads:0};
+if(!cfg.wallet_address){document.getElementById("genmsg").textContent="Enter payout address first.";return}
+const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(cfg,null,2)],{type:"application/json"}));a.download="config.json";a.click();
+document.getElementById("genmsg").textContent="config.json downloaded — place it beside the launchers."};
+document.getElementById("check").onclick=async()=>{const w=document.getElementById("wallet").value.trim(),out=document.getElementById("bal");
+if(!w){out.textContent="Enter payout address first.";return} out.textContent="Checking…";
+try{const r=await fetch("https://api.moneroocean.stream/miner/"+encodeURIComponent(w)+"/stats");const j=await r.json();
+out.textContent=`Hashrate: ${j.hash||0} H/s\nDue: ${((j.amtDue||0)/1e12).toFixed(6)} XMR\nPaid: ${((j.amtPaid||0)/1e12).toFixed(6)} XMR`;}
+catch(e){out.textContent="Pool API unreachable from browser (network/CORS) — check pool site with your address."}};
+</script></body></html>
