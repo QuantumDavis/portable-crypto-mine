@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portable Crypto Mine — Webapp</title><link rel="stylesheet" href="style.css"></head>
+<body><main><h1>Portable Crypto Mine — Webapp</h1>
+<p class="muted">Browser-base collection. Visible, consent-first, stop anytime. Owner devices only.</p>
+<section><h2>Conversion: terminal → browser</h2><ul>
+<li>Terminal XMRig (native CPU, RandomX, Stratum to pool) → browser WebAssembly worker (sandboxed, ~10-30x slower, tab must stay open).</li>
+<li>Stratum TCP → browsers cannot open raw TCP; a WebSocket stratum proxy YOU host is required between page and pool. No proxy = no shares = no income.</li>
+<li>GPU-hosting collection → bandwidth-sharing collection: earnings route changes from hashpower to shared bandwidth via a legitimate provider account in your name; this page tracks/routes, it does not resell your connection itself.</li>
+<li>Realistic yield: browser CPU mining ≈ fractions of a cent/day. Bandwidth programs pay by GB shared, provider terms + your ISP terms govern.</li></ul></section>
+<section><h2>Device</h2><div id="device"></div></section>
+<section><h2>Collection routing</h2>
+<label>Mode</label><select id="mode"><option value="bandwidth">Bandwidth-sharing (provider account)</option><option value="browser-cpu">Browser CPU (needs your stratum proxy)</option></select>
+<label>Payout address / provider account label</label><input id="payout" placeholder="Address or account label — never password/seed">
+<label>Stratum proxy WebSocket URL (browser-cpu only)</label><input id="proxy" placeholder="wss://your-proxy.example">
+<button id="save">Save config</button> <span id="msg" class="muted"></span></section>
+<section><h2>Session</h2><button id="start">Start collection</button> <button id="stop" disabled>Stop</button>
+<div id="status" class="muted">Idle.</div></section>
+</main><script src="app.js"></script></body></html>
