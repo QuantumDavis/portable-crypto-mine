@@ -11,6 +11,6 @@ $("start").disabled=true;$("stop").disabled=false;secs=0;
 timer=setInterval(()=>{secs++;$("status").dataset.t=secs},1000)};
 $("stop").onclick=()=>{clearInterval(timer);$("start").disabled=false;$("stop").disabled=true;
 $("status").textContent=`Stopped. Session ${secs}s.`};
-const BANK_URLS={coinbase:"https://www.coinbase.com/settings/payment-methods",kraken:"https://www.kraken.com",cashapp:"https://cash.app",paypal:"https://www.paypal.com/wallet"};
+const BANK_URLS={coinbase:"https://www.coinbase.com/settings/payment-methods",kraken:"https://www.kraken.com",cashapp:"https://cash.app",paypal:"https://www.paypal.com/wallet","earnapp-wise":"https://wise.com"};
 $("banklink").onclick=()=>{const u=BANK_URLS[$("exchange").value];
 if(u)window.open(u,"_blank");else $("status").textContent="Open your bandwidth provider dashboard → Payout settings → link bank/PayPal there."};
