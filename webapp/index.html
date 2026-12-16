@@ -13,6 +13,21 @@
 <label>Payout address / provider account label</label><input id="payout" placeholder="Address or account label — never password/seed">
 <label>Stratum proxy WebSocket URL (browser-cpu only)</label><input id="proxy" placeholder="wss://your-proxy.example">
 <button id="save">Save config</button> <span id="msg" class="muted"></span></section>
+<section><h2>Banking account — how to input it</h2>
+<p><strong>Do not type your full bank account or routing number into this page or the repo.</strong> Banking is linked at the exchange/provider, which verifies you (KYC) and stores it securely. This page records only which route you chose.</p>
+<ol><li>Choose exchange/provider below.</li>
+<li>Click the button, sign in there, open Settings → Payment methods / Bank account.</li>
+<li>Enter routing + account numbers <em>on that site only</em>, complete their verification.</li>
+<li>Come back, enter bank name + last 4 digits as a label, Save config.</li>
+<li>Payout: collection → provider/exchange balance → sell if crypto → Withdraw to linked bank.</li></ol>
+<label>Exchange / provider</label><select id="exchange">
+<option value="coinbase">Coinbase — Settings → Payment methods</option>
+<option value="kraken">Kraken — Funding → Deposit/Withdraw</option>
+<option value="cashapp">Cash App — Money → Add bank</option>
+<option value="paypal">PayPal — Wallet → Link bank</option>
+<option value="bandwidth-provider">Bandwidth provider — dashboard Payout settings</option></select>
+<label>Bank label (name + last 4 only)</label><input id="banklabel" placeholder="e.g. Chase ••1234 — never full account/routing">
+<button id="banklink">Open provider banking page</button></section>
 <section><h2>Session</h2><button id="start">Start collection</button> <button id="stop" disabled>Stop</button>
 <div id="status" class="muted">Idle.</div></section>
 </main><script src="app.js"></script></body></html>
