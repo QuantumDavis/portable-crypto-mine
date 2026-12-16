@@ -1,0 +1,7 @@
+{
+  "pool": "gulf.moneroocean.stream:10128",
+  "wallet_address": "REPLACE_WITH_YOUR_PAYOUT_ADDRESS",
+  "worker_name": "flashdrive-1",
+  "threads": 0,
+  "comment_threads_0_means_auto_half_cores"
+}
